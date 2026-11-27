@@ -1,0 +1,36 @@
+/* 中文字体与排版微调 */
+:root {
+  --sl-font:
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system,
+    'Segoe UI', Roboto, sans-serif;
+}
+
+.sl-markdown-content :is(p, li) {
+  line-height: 1.85;
+}
+
+/* 长公式横向滚动，避免撑破版心 */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+/* Mermaid 图居中；渲染失败时仍能看到原始代码 */
+pre.mermaid {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+pre.mermaid[data-processed='true'] {
+  white-space: normal;
+}
+
+/* 表格在窄屏下可横向滚动 */
+.sl-markdown-content table {
+  display: block;
+  overflow-x: auto;
+}
