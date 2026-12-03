@@ -3,6 +3,9 @@ dist/
 .astro/
 .wrangler/
 
+# 本地筛查报告，不提交
+.review/
+
 # dependencies
 node_modules/
 

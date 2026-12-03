@@ -1,0 +1,400 @@
+dig 
+
+pod.svc.namespace.cluter.local
+
+
+
+
+
+iptables
+
+filter表：负责过滤功能，防火墙；内核模块：iptables_filter
+
+nat表：network address translation，网络地址转换功能；内核模块：iptable_nat
+
+mangle表：拆解报文，做出修改，并重新封装 的功能；iptable_mangle
+
+raw表：关闭nat表上启用的连接追踪机制；iptable_raw
+
+
+
+
+
+
+
+PREROUTING    的规则可以存在于：raw表，mangle表，nat表。
+
+INPUT      的规则可以存在于：mangle表，filter表，（centos7中还有nat表，centos6中没有）。
+
+FORWARD     的规则可以存在于：mangle表，filter表。
+
+OUTPUT     的规则可以存在于：raw表mangle表，nat表，filter表。
+
+POSTROUTING    的规则可以存在于：mangle表，nat表。
+
+
+
+表（功能）<–>  链（钩子）：
+
+raw   表中的规则可以被哪些链使用：PREROUTING，OUTPUT
+
+mangle  表中的规则可以被哪些链使用：PREROUTING，INPUT，FORWARD，OUTPUT，POSTROUTING
+
+nat   表中的规则可以被哪些链使用：PREROUTING，OUTPUT，POSTROUTING（centos7中还有INPUT，centos6中没有）
+
+filter  表中的规则可以被哪些链使用：INPUT，FORWARD，OUTPUT
+
+
+
+优先级，高--低
+
+raw –> mangle –> nat –> filter
+
+
+
+![img](D:\常用命令\021217_0051_6.png)
+
+
+
+
+
+**ACCEPT**：允许数据包通过。
+
+**DROP**：直接丢弃数据包，不给任何回应信息，这时候客户端会感觉自己的请求泥牛入海了，过了超时时间才会有反应。
+
+**REJECT**：拒绝数据包通过，必要时会给数据发送端一个响应的信息，客户端刚请求就会收到拒绝的信息。
+
+**SNAT**：源地址转换，解决内网用户用同一个公网地址上网的问题。
+
+**MASQUERADE**：是SNAT的一种特殊形式，适用于动态的、临时会变的ip上。
+
+**DNAT**：目标地址转换。
+
+**REDIRECT**：在本机做端口映射。
+
+**LOG**：在/var/log/messages文件中记录日志信息，然后将数据包传递给下一条规则，也就是说除了记录以外不对数据包做任何其他操作，仍然让下一条规则去匹配
+
+
+
+查看表中规则
+
+iptables -t filter -L
+
+```
+iptables -t 表名 -L 链名
+```
+
+```
+iptables -t 表名 -v -L
+```
+
+```
+iptables --line -t filter -nvxL INPUT
+```
+
+-v表示verbose，表示详细的；–line-numbers选项表示显示规则的序号；-n选项表示不解析IP地址；
+
+注意：当没有使用-t选项指定表时，默认为操作filter表，即iptables -L表示列出filter表中的所有规则。
+
+添加规则：
+
+命令语法：iptables -t 表名 -A 链名 匹配条件 -j 动作
+
+示例：
+
+```
+iptables -t filter -A INPUT -s 192.168.1.146 -j DROP
+iptables -I INPUT -s 192.168.1.1 -j ACCEPT
+iptables -t filter -I OUTPUT -d 192.168.1.111,192.168.1.118 -j DROP
+iptables -t filter -I INPUT -d 192.168.1.0/24 -j ACCEPT
+iptables -t filter -I INPUT ! -d 192.168.1.0/24 -j ACCEPT
+iptables -t filter -I INPUT -p tcp -s 192.168.1.146 -j ACCEPT
+iptables -t filter -I INPUT ! -p udp -s 192.168.1.146 -j ACCEPT
+iptables -t filter -I OUTPUT -p icmp -o eth4 -j DROP
+iptables -t filter -I OUTPUT -d 192.168.1.146 -p tcp -m tcp --sport 22 -j REJECT
+iptables -t filter -I INPUT -s 192.168.1.146 -p tcp -m tcp --dport 80: -j REJECT
+iptables -t filter -I OUTPUT -d 192.168.1.146 -p udp -m multiport --sports 137,138 -j REJECT
+
+```
+
+-A表示在链的尾部追加规则，-I表示在链的首部插入规则,-p 协议类型（tcp、udp、icmp..）默认所有类型,-s 源地址，-d目的地址；-i网卡流入接口 ，-o网卡流出，--sport/--dport 源/目的端口
+
+-p tcp -m multiport –sports 用于匹配报文的源端口，可以指定离散的多个端口号,端口之间用”逗号”隔开
+
+–src-range/–dst-range 匹配报文的源地址所在范围与目标地址所在范围
+
+删除规则：
+
+1.根据规则的编号删除规则
+
+查询：iptables --line -vnL INPUT 
+
+删除：iptables -t filter -D INPUT 3
+
+2.根据匹配规则删除
+
+iptables -D INPUT -s 192.168.1.1 -j ACCEPT
+
+删除指定表某条莲所有规则： iptables -t 表名 -F 链名
+
+
+
+
+
+三次握手和四次握手
+
+<img src="C:\Users\LX\AppData\Roaming\Typora\typora-user-images\image-20231130153252496.png" alt="image-20231130153252496" style="zoom:50%;" />
+
+
+
+
+
+CLOSED: 这个没什么好说的了，表示初始状态。
+
+LISTEN（服务器）: 这个也是非常容易理解的一个状态，表示服务器端的某个SOCKET处于监听状态，可以接受连接了。
+
+YN_RCVD（服务器）: 这个状态表示接受到了SYN报文，在正常情况下，这个状态是服务器端的SOCKET在建立TCP连接时的三次握手会话过程中的一个中间状态，很短暂，基本上用netstat你是很难看到这种状态的，除非你特意写了一个客户端测试程序，故意将三次TCP握手过程中最后一个ACK报文不予发送。因此这种状态时，当收到客户端的ACK报文后，它会进入到ESTABLISHED状态。
+
+SYN_SENT: 这个状态与SYN_RCVD遥想呼应，当客户端SOCKET执行CONNECT连接时，它首先发送SYN报文，因此也随即它会进入到了SYN_SENT状态，并等待服务端的发送三次握手中的第2个报文。SYN_SENT状态表示客户端已发送SYN报文。
+
+ESTABLISHED：这个容易理解了，表示连接已经建立了。
+
+FIN_WAIT_1: 这个状态要好好解释一下，其实FIN_WAIT_1和FIN_WAIT_2状态的真正含义都是表示等待对方的FIN报文。而这两种状态的区别是：FIN_WAIT_1状态实际上是当SOCKET在ESTABLISHED状态时，它想主动关闭连接，向对方发送了FIN报文，此时该SOCKET即进入到FIN_WAIT_1状态。而当对方回应ACK报文后，则进入到FIN_WAIT_2状态，当然在实际的正常情况下，无论对方何种情况下，都应该马上回应ACK报文，所以FIN_WAIT_1状态一般是比较难见到的，而FIN_WAIT_2状态还有时常常可以用netstat看到。
+
+FIN_WAIT_2：上面已经详细解释了这种状态，实际上FIN_WAIT_2状态下的SOCKET，表示半连接，也即有一方要求close连接，但另外还告诉对方，我暂时还有点数据需要传送给你，稍后再关闭连接。
+
+TIME_WAIT: 表示收到了对方的FIN报文，并发送出了ACK报文，就等2MSL后即可回到CLOSED可用状态了。如果FIN_WAIT_1状态下，收到了对方同时带FIN标志和ACK标志的报文时，可以直接进入到TIME_WAIT状态，而无须经过FIN_WAIT_2状态。
+
+　　**注:MSL(最大分段生存期)指明TCP报文在Internet上最长生存时间,每个具体的TCP实现都必须选择一个确定的MSL值.RFC 1122建议是2分钟,但BSD传统实现采用了30秒.TIME_WAIT 状态最大保持时间是2 \* MSL,也就是1-4分钟.**
+
+　　**结论：在TIME_WAIT下等待2MSL，只是为了尽最大努力保证四次握手正常关闭。确保老的报文段在网络中消失，不会影响新建立的连接.**
+
+ 
+
+CLOSING: 这种状态比较特殊，实际情况中应该是很少见，属于一种比较罕见的例外状态。正常情况下，当你发送FIN报文后，按理来说是应该先收到（或同时收到）对方的ACK报文，再收到对方的FIN报文。但是CLOSING状态表示你发送FIN报文后，并没有收到对方的ACK报文，反而却也收到了对方的FIN报文。什么情况下会出现此种情况呢？其实细想一下，也不难得出结论：那就是如果双方几乎在同时close一个SOCKET的话，那么就出现了双方同时发送FIN报文的情况，也即会出现CLOSING状态，表示双方都正在关闭SOCKET连接。
+
+CLOSE_WAIT: 这种状态的含义其实是表示在等待关闭。怎么理解呢？当对方close一个SOCKET后发送FIN报文给自己，你系统毫无疑问地会回应一个ACK报文给对方，此时则进入到CLOSE_WAIT状态。接下来呢，实际上你真正需要考虑的事情是察看你是否还有数据发送给对方，如果没有的话，那么你也就可以close这个SOCKET，发送FIN报文给对方，也即关闭连接。所以你在CLOSE_WAIT状态下，需要完成的事情是等待你去关闭连接。
+
+LAST_ACK: 这个状态还是比较容易好理解的，它是被动关闭一方在发送FIN报文后，最后等待对方的ACK报文。当收到ACK报文后，也即可以进入到CLOSED可用状态了。
+
+ 参考：https://www.cnblogs.com/wujing-hubei/p/5699773.html
+
+
+
+**有关内核级别的keepalive和time_wait的优化调整**
+
+有关内核级别的keepalive和time_wait的优化调整
+vi /etc/sysctl
+net.ipv4.tcp_tw_reuse = 1
+net.ipv4.tcp_tw_recycle = 1
+net.ipv4.tcp_keepalive_time = 1800
+net.ipv4.tcp_fin_timeout = 30
+net.core.netdev_max_backlog =8096
+
+修改完记的使用sysctl -p 让它生效
+以上参数的注解
+/proc/sys/net/ipv4/tcp_tw_reuse
+该文件表示是否允许重新应用处于TIME-WAIT状态的socket用于新的TCP连接。
+
+/proc/sys/net/ipv4/tcp_tw_recycle
+recyse是加速TIME-WAIT sockets回收
+
+对tcp_tw_reuse和tcp_tw_recycle的修改，可能会出现.warning, got duplicate tcp line warning, got BOGUS tcp line.上面这二个参数指的是存在这两个完全一样的TCP连接，这会发生在一个连接被迅速的断开并且重新连接的情况，而且使用的端口和地址相同。但基本 上这样的事情不会发生，无论如何，使能上述设置会增加重现机会。这个提示不会有人和危害，而且也不会降低系统性能，目前正在进行工作
+
+/proc/sys/net/ipv4/tcp_keepalive_time
+表示当keepalive起用的时候,TCP发送keepalive消息的频度。缺省是2小时
+
+/proc/sys/net/ipv4/tcp_fin_timeout 最佳值和BSD一样为30
+fin_wait1状态是在发起端主动要求关闭tcp连接，并且主动发送fin以后，等待接收端回复ack时候的状态。对于本端断开的socket连接，TCP保持在FIN-WAIT-2状态的时间。对方可能会断开连接或一直不结束连接或不可预料的进程死亡。
+
+/proc/sys/net/core/netdev_max_backlog
+该文件指定了，在接口接收数据包的速率比内核处理这些包的速率快时，允许送到队列的数据包的最大数目 
+
+**4）time_wait的优化处理**
+
+Linux系统中TCP是面向连接的,在实际应用中通常都需要检测连接是否还可用.如果不可用,可分为:
+
+a. 连接的对端正常关闭.
+
+b. 连接的对端非正常关闭,这包括对端设备掉电,程序崩溃,网络被中断等.这种情况是不能也无法通知对端的,所以连接会一直存在,浪费国家的资源.
+
+TCP协议栈有个keepalive的属性,可以主动探测socket是否可用,不过这个属性的默认值很大.
+
+全局设置可更改/etc/sysctl.conf,加上:
+
+net.ipv4.tcp_keepalive_intvl = 20
+net.ipv4.tcp_keepalive_probes = 3
+net.ipv4.tcp_keepalive_time = 60
+
+在程序中设置如下:
+
+int keepAlive = 1; // 开启keepalive属性
+int keepIdle = 60; // 如该连接在60秒内没有任何数据往来,则进行探测
+int keepInterval = 5; // 探测时发包的时间间隔为5 秒
+int keepCount = 3; // 探测尝试的次数.如果第1次探测包就收到响应了,则后2次的不再发.
+
+setsockopt(rs, SOL_SOCKET, SO_KEEPALIVE, (void *)&keepAlive, sizeof(keepAlive));
+setsockopt(rs, SOL_TCP, TCP_KEEPIDLE, (void*)&keepIdle, sizeof(keepIdle));
+setsockopt(rs, SOL_TCP, TCP_KEEPINTVL, (void *)&keepInterval, sizeof(keepInterval));
+setsockopt(rs, SOL_TCP, TCP_KEEPCNT, (void *)&keepCount, sizeof(keepCount));
+
+
+
+linux连接数：跟文件打开数和内存有关系
+
+用户进程打开文件数限制：
+
+ cat /etc/security/limits.conf
+
+
+
+/etc/pam.d/login
+
+session required /lib/security/pam_limits.so
+
+告诉Linux在用户完成系统登录后，应该调用pam_limits.so模块来设置系统对该用户可使用的各种资源数量的最大限制(包括用户可打开的最大文件数限制)，而pam_limits.so模块就会从/etc/security/limits.conf文件中读取配置来设置这些限制值
+
+
+
+查看Linux系统级的最大打开文件数限制
+
+cat /proc/sys/fs/file-max
+
+
+
+查看：
+
+sysctl -a | grep 'fs.file-max' 
+
+修改： /etc/sysctl.conf
+
+生效：sysctl -p
+
+
+
+网络内核对TCP连接的有关限制
+
+cat /proc/sys/net/ipv4/ip_local_port_range
+
+内核： net.ipv4.ip_conntrack_max = 10240
+
+
+
+sysctl 配置内核参数：
+
+常用参数的意义： 
+
+-w   临时改变某个指定参数的值，如     sysctl -w net.ipv4.ip_forward=1 
+
+-a   显示所有的系统参数
+
+-p   从指定的文件加载系统参数，如不指定即从/etc/sysctl.conf中加载 
+
+如果仅仅是想临时改变某个系统参数的值，可以用两种方法来实现,例如想启用IP路由转发功能：
+
+1) #echo 1 > /proc/sys/net/ipv4/ip_forward 
+2)  #sysctl -w net.ipv4.ip_forward=1
+
+
+
+重要参数解析：待整理
+
+fs.file-max = 999999：这个参数表示进程（比如一个worker进程）可以同时打开的最大句柄数，这个参数直线限制最大并发连接数，需根据实际情况配置。
+net.ipv4.tcp_max_tw_buckets = 6000 #这个参数表示操作系统允许TIME_WAIT套接字数量的最大值，如果超过这个数字，TIME_WAIT套接字将立刻被清除并打印警告信息。该参数默认为180000，过多的TIME_WAIT套接字会使Web服务器变慢。
+注意：主动关闭连接的服务端会产生TIME_WAIT状态的连接
+net.ipv4.ip_local_port_range = 1024 65000 #允许系统打开的端口范围。
+net.ipv4.tcp_tw_recycle = 1 #启用timewait快速回收。和下面这个是一对
+net.ipv4.tcp_tw_reuse = 1 #开启重用。允许将TIME-WAIT 
+sockets重新用于新的TCP连接。这对于服务器来说很有意义，因为服务器上总会有大量TIME-WAIT状态的连接。
+net.ipv4.tcp_keepalive_time = 30：这个参数表示当keepalive启用时，TCP发送keepalive消息的频度。默认是2小时，若将其设置的小一些，可以更快地清理无效的连接（不是说的软件keepalive，是比如nginx的 keepalive参数）。
+net.ipv4.tcp_syncookies = 1 #开启SYN Cookies，当出现SYN等待队列溢出时，启用cookies来处理。
+net.core.somaxconn = 40960 #web 应用中 listen 函数的 backlog 默认会给我们内核参数的 net.core.somaxconn 限制到128，而nginx定义的NGX_LISTEN_BACKLOG 默认为511，所以有必要调整这个值。
+注：对于一个TCP连接，Server与Client需要通过三次握手来建立网络连接.当三次握手成功后,我们可以看到端口的状态由LISTEN转变为ESTABLISHED,接着这条链路上就可以开始传送数据了.每一个处于监听(Listen)状态的端口,都有自己的监听队列.监听队列的长度与如somaxconn参数和使用该端口的程序中listen()函数有关
+
+somaxconn参数:定义了系统中每一个端口最大的监听队列的长度,这是个全局的参数,默认值为128，对于一个经常处理新连接的高负载 web服务环境来说，默认的 128 太小了。大多数环境这个值建议增加到 1024 或者更多。大的侦听队列对防止拒绝服务 DoS 攻击也会有所帮助。
+net.core.netdev_max_backlog = 262144 #每个网络接口接收数据包的速率比内核处理这些包的速率快时，允许送到队列的数据包的最大数目。
+net.ipv4.tcp_max_syn_backlog = 262144#这个参数标示TCP三次握手建立阶段接受SYN请求队列的最大长度，默认为1024，将其设置得大一些可以使出现Nginx繁忙来不及accept新连接的情况时，Linux不至于丢失客户端发起的连接请求。
+net.ipv4.tcp_rmem = 10240  87380  12582912#这个参数定义了TCP接受缓存（用于TCP接受滑动窗口）的最小值、默认值、最大值。
+net.ipv4.tcp_wmem = 10240 87380 12582912：这个参数定义了TCP发送缓存（用于TCP发送滑动窗口）的最小值、默认值、最大值。
+net.core.rmem_default = 6291456：这个参数表示内核套接字接受缓存区默认的大小。
+net.core.wmem_default = 6291456：这个参数表示内核套接字发送缓存区默认的大小。
+net.core.rmem_max = 12582912：这个参数表示内核套接字接受缓存区的最大大小。
+net.core.wmem_max = 12582912：这个参数表示内核套接字发送缓存区的最大大小。
+net.ipv4.tcp_syncookies = 1：该参数与性能无关，用于解决TCP的SYN攻击。
+
+内存参数优化：
+
+fs.aio-max-nr = 65536	# io读写参数
+fs.file-max = 6553600	# 最大打开文件数
+kernel.shmall = 18446744073692774399	# 共享内存参数
+kernel.shmmax = 18446744073692774399	# 共享内存参数最大值
+kernel.shmmni = 4096	# 共享内存参数最小值
+kernel.sem = 250 32000 32 128#
+net.ipv4.ip_local_port_range = 32768    60999	# 本机允许对外的端口映射范围
+net.core.rmem_default = 262144	# 接收套接字缓冲区大小的默认值(以字节为单位)
+net.core.rmem_max = 4194304		# 接收套接字缓冲区大小的最大值(以字节为单位)
+net.core.wmem_default = 262144	# 发送套接字缓冲区大小的最大值(以字节为单位)。
+net.core.wmem_max = 1048586		# 用来限制监听(LISTEN)队列最大数据包的数量，超过这个数量就会导致链接超时或者触发重传机制
+
+
+
+
+
+k8s
+
+linux直接查看k8s 容器的namespace没有结果？
+
+正常linux查看命名空间： ip netns list
+
+解决：
+
+通过docker inspect 找到pid
+
+通过nsenter -t pid 可以进入命名空间及其他动作
+
+<img src="D:\常用命令\image-20231202222723599.png" alt="image-20231202222723599" style="zoom:50%;" />
+
+
+
+flannel：
+
+host-gw：
+
+<img src="D:\常用命令\image-20231202222949811.png" alt="image-20231202222949811" style="zoom:50%;" />
+
+通过ping并抓包，跨节点pod--node， 直接走node物理网卡路由
+
+<img src="D:\常用命令\image-20231202223050883.png" alt="image-20231202223050883" style="zoom:50%;" />
+
+
+
+
+
+查看桥接：
+
+yum install -y bridge-utils
+
+brctl show 
+
+
+
+```text
+// 1、找到容器ID，并打印它的NS ID
+docker inspect --format "{{.State.Pid}}"  16938de418ac
+// 2、进入此容器的网络Namespace
+nsenter -n -t  54438
+// 3、抓DNS包
+tcpdump -i eth0 udp dst port 53|grep baidu.com
+```
+
+网络io：
+
+iftop
+
+进程带宽：
+
+# Ubuntu/Debian
+sudo apt install nethogs
+
+# CentOS/RHEL
+sudo yum install nethogs

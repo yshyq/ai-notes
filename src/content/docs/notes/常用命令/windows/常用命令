@@ -1,0 +1,34 @@
+1. 查看正在运行的服务
+
+   net start | findstr "ServiceName"
+
+2. 查看端口是否运行
+
+   netstat -ano | findstr :80
+
+3. 查看通过PID查看服务
+
+   tasklist /fi "PID eq <进程ID>"
+
+   tasklist /fi "PID eq 6476"
+
+4. 查看服务信息
+
+Get-Service <ServiceName>
+
+5. 查看mysql运行情况
+
+   ```
+   1.不清楚服务完整名称情况
+   win+R
+   #找到服务具体名称
+   services.msc 
+   2.
+   net start | findstr "MySQL80"
+   powershell查看: get-service mysql80
+   
+   ```
+
+6. 获取所有服务资源使用情况
+
+ Invoke-Command -ScriptBlock { Get-Process }
