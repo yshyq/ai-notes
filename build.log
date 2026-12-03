@@ -1,0 +1,168 @@
+
+> ai-notes-site@0.1.0 build
+> astro build
+
+[2m16:35:58[22m [34m[content][39m Syncing content
+[33m[1m16:35:58[22m [WARN] [starlight-i18n-loader][39m The base directory "D:\all\ai\trae-项目管理\notes-site\src\content\i18n\" does not exist.
+[2m16:35:59[22m [34m[content][39m Synced content
+[2m16:35:59[22m [34m[types][39m Generated [2m1.15s[22m
+[2m16:35:59[22m [34m[build][39m output: [34m"static"[39m
+[2m16:35:59[22m [34m[build][39m mode: [34m"static"[39m
+[2m16:35:59[22m [34m[build][39m directory: [34mD:\all\ai\trae-项目管理\notes-site\dist\[39m
+[2m16:35:59[22m [34m[build][39m Collecting build info...
+[2m16:35:59[22m [34m[build][39m [32m✓ Completed in 1.51s.[39m
+[2m16:35:59[22m [34m[build][39m Building static entrypoints...
+[2m16:36:00[22m [34m[vite][39m [32m✓ built in 905ms[39m
+[33m[1m16:36:02[22m [WARN] [vite][39m [33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[2m16:36:02[22m [34m[vite][39m [32m✓ built in 2.11s[39m
+[2m16:36:02[22m [34m[build][39m Rearranging server assets...
+
+[42m[30m generating static routes [39m[49m
+[33m[1m16:36:03[22m [WARN] [content][39m The collection "i18n" does not exist or is empty. Please check your content config file for errors.
+[2m16:36:03[22m   [34m├─[39m [2m/404.html[22m[33m[1m16:36:03[22m [WARN] [content][39m Entry docs → 404 was not found.
+ [2m(+56ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/about/index.html[22m [2m(+32ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/index.html[22m [2m(+21ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/基础概念/index.html[22m [2m(+16ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/基础概念/注意力机制/index.html[22m [2m(+16ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/检索增强/index.html[22m [2m(+17ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/检索增强/整体流程/index.html[22m [2m(+14ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/论文笔记/index.html[22m [2m(+12ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/提示工程/index.html[22m [2m(+11ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/提示工程/思维链/index.html[22m [2m(+12ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/微调/index.html[22m [2m(+33ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/ai/智能体/index.html[22m [2m(+10ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/index.html[22m [2m(+6ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/index.html[22m [2m(+84ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/index.html[22m [2m(+121ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/index.html[22m [2m(+25ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/中间件/emqx/常用命令/index.html[22m [2m(+19ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/ceph/ceph/index.html[22m [2m(+14ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/dm/index.html[22m [2m(+15ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/doris/部署/index.html[22m [2m(+11ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/doris/基础/index.html[22m [2m(+9ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/doris/fe和be-tablet版本不匹配/index.html[22m [2m(+11ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/etcd/index.html[22m [2m(+11ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/gitlab/基础/index.html[22m [2m(+11ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/gitlab/gitlab备份还原/index.html[22m [2m(+9ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/kingbase/index.html[22m [2m(+46ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/ldap/index.html[22m [2m(+10ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/milvus/报错/index.html[22m [2m(+9ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/milvus/备份还原/index.html[22m [2m(+12ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/milvus/基础/index.html[22m [2m(+12ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/minio/常用命令/index.html[22m [2m(+12ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/minio/错误/index.html[22m [2m(+9ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/mongo/index.html[22m [2m(+8ms)[22m 
+[2m16:36:03[22m   [34m├─[39m [2m/notes/常用命令/存储/mysql/报错/index.html[22m [2m(+23ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/mysql/常用命令/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/mysql/配置/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/mysql/问题排查流程/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/mysql/主从部署/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/mysql/binlog/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/mysql/mysql/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/mysql/mysql基础/index.html[22m [2m(+11ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/oracle/常用命令/index.html[22m [2m(+12ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/报错/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/备份/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/备库重新加入/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/部署/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/常用运维命令/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/监控/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/慢查询/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/慢sql排查/index.html[22m [2m(+11ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/配置优化/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/日志/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/锁等待事务导致/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/外部表/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/问题排查流程/index.html[22m [2m(+28ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/问题排查命令/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/压测/index.html[22m [2m(+12ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/主备切换工具/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/主备切换验证-test/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/centos主备部署/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/dblink/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/pg/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/pgbackrest备份/index.html[22m [2m(+21ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/ubuntu主备部署/index.html[22m [2m(+12ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/postgres/wal归档恢复数据/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/redis/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/redis/常用命令/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/redis/配置/index.html[22m [2m(+13ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/rsync/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/sqlserver/常用查询/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/sqlserver/分区表/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/sqlserver/基础/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/sqlserver/文件组/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/存储/sqlserver/问题排查流程/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/新脚本部署报错/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/中间件/index.html[22m [2m(+6ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/中间件/emqx/基础/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/ca证书/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/docker/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/git/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/git常见错误处理/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/go/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/go/基础/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/go/语法/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/go/react/基础/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/go/react/route/index.html[22m [2m(+25ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/harbor/index.html[22m [2m(+19ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/java/index.html[22m [2m(+46ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/jstack/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/k8s/index.html[22m [2m(+56ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/kubeadm/index.html[22m [2m(+6ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/kubeadm/报错/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/kubeadm/kubeadm/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/kubeasz新旧比对/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/index.html[22m [2m(+6ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/查询统计排序类/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/磁盘io/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/代理/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/非lvm扩容/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/容器服务问题排查/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/字体/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/acme生产ssl证书/index.html[22m [2m(+11ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/awk/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/linux/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/linux网络/index.html[22m [2m(+14ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/linux/sed/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/microk8s/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/microk8s/报错/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/microk8s/基础/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/nginx/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/nginx/常用模块/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/nginx/常用配置说明/index.html[22m [2m(+9ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/nginx/缓存/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/nginx/基础知识/index.html[22m [2m(+11ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/nginx/tcp和udp代理/index.html[22m [2m(+37ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/python/index.html[22m [2m(+11ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/python/虚拟环境/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/python/制作可执行文件/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/python/python总结/index.html[22m [2m(+8ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/rocky/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/rocky/yum源/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/ubuntu2204/index.html[22m [2m(+7ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/ubuntu2204/报错/index.html[22m [2m(+16ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/ubuntu2204/常用命令/index.html[22m [2m(+10ms)[22m 
+[2m16:36:04[22m   [34m├─[39m [2m/notes/常用命令/ubuntu2204/磁盘/index.html[22m [2m(+10ms)[22m 
+[2m16:36:05[22m   [34m├─[39m [2m/notes/常用命令/ubuntu2204/添加dns/index.html[22m [2m(+8ms)[22m 
+[2m16:36:05[22m   [34m├─[39m [2m/notes/常用命令/ubuntu2204/重置root密码/index.html[22m [2m(+8ms)[22m 
+[2m16:36:05[22m   [34m├─[39m [2m/notes/常用命令/ubuntu2204/nfs安装/index.html[22m [2m(+8ms)[22m 
+[2m16:36:05[22m   [34m├─[39m [2m/notes/常用命令/windows/index.html[22m [2m(+10ms)[22m 
+[2m16:36:05[22m   [34m├─[39m [2m/notes/常用命令/windows/dotnet/性能工具/index.html[22m [2m(+70ms)[22m 
+[2m16:36:05[22m   [34m├─[39m [2m/notes/常用命令/windows/mysql备份/index.html[22m [2m(+9ms)[22m 
+[2m16:36:05[22m   [34m├─[39m [2m/notes/常用命令/windows/powershell语法/index.html[22m [2m(+7ms)[22m 
+[2m16:36:05[22m [32m✓ Completed in 1.99s.
+[39m
+[2m16:36:05[22m [34m[build][39m [32m✓ Completed in 5.94s.[39m
+[2m16:36:05[22m [34m[starlight:pagefind][39m Building search index with Pagefind...
+[2m16:36:08[22m [34m[build][39m Waiting for integration [1m"@astrojs/starlight"[22m, hook [1m"astro:build:done"[22m...
+[2m16:36:09[22m [34m[starlight:pagefind][39m Found 132 HTML files.
+[2m16:36:10[22m [34m[starlight:pagefind][39m Finished building search index in 4.90s.
+[2m16:36:10[22m [34m[@astrojs/sitemap][39m `sitemap-index.xml` created at `dist`
+[2m16:36:10[22m [34m[build][39m 132 page(s) built in [1m12.52s[22m
+[2m16:36:10[22m [34m[build][39m [1mComplete![22m
