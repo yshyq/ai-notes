@@ -1,0 +1,2 @@
+# Cloudflare Workers Builds 部署需要此文件存在
+# 语法同 .gitignore，用于排除不想上传的资源；当前不额外排除任何文件
