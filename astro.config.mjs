@@ -6,8 +6,8 @@ import rehypeKatex from 'rehype-katex';
 import rehypeMermaid from './src/plugins/rehype-mermaid.mjs';
 
 export default defineConfig({
-  // 部署后改成你自己的域名，例如 https://notes.yourdomain.com
-  site: 'https://notes.example.com',
+  // 部署地址；绑定自定义域名后改这里
+  site: 'https://ai-notes.764832687.workers.dev',
   markdown: {
     // Astro 7 默认使用 Sätteri；数学公式需要 remark/rehype 管线
     processor: unified({
